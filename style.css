@@ -1,0 +1,621 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to right, #e0f7ff, #cceeff);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    background: linear-gradient(to right, #0077b6, #00b4d8, #90e0ef);
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 26px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-3px);
+}
+
+nav ul li a.active {
+    background: rgba(255,255,255,0.4);
+    font-weight: bold;
+}
+
+/*  MAIN TITLE (SEMUA PAGE)  */
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    color: #0077b6;
+    text-align: center;
+    margin-top: 40px;
+    letter-spacing: 2px;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+    animation: zoomFade 1s ease;
+}
+
+/*  HOME SECTION  */
+.about {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    gap: 40px;
+}
+
+.text {
+    flex: 1;
+    animation: slideInRight 1s ease;
+}
+
+.text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    color: #0077b6;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.text .intro {
+    font-size: 18px;
+    font-weight: 500;
+    color: #023e8a;
+    margin-bottom: 15px;
+}
+
+.text p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.image {
+    flex: 1;
+    text-align: center;
+    animation: slideInLeft 1s ease;
+}
+
+.image img {
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.gallery-header {
+
+    transition: 0.5s ease;
+}
+
+/* HOVER EFFECT */
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(0, 180, 216, 0.25);
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.7),
+        transparent
+    );
+
+    color: white;
+
+    opacity: 0;
+    transition: 0.4s ease;
+}
+.gallery-title{
+    text-align:center;
+    font-size:50px;
+    font-weight:700;
+    color: #3e8fd6;
+    margin-bottom:35px;
+    letter-spacing:2px;
+
+    opacity:0;
+    transform:translateY(20px);
+    animation:titleFade 1s ease forwards;
+}
+
+@keyframes titleFade{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.gallery{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+/* semua card */
+.gallery .item{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+
+    opacity:0;
+    transform:translateY(40px);
+    animation:fadeUp .8s ease forwards;
+}
+
+/* animation */
+.gallery .item:nth-child(1){animation-delay:0.1s;}
+.gallery .item:nth-child(2){animation-delay:0.2s;}
+.gallery .item:nth-child(3){animation-delay:0.3s;}
+.gallery .item:nth-child(4){animation-delay:0.4s;}
+.gallery .item:nth-child(5){animation-delay:0.5s;}
+.gallery .item:nth-child(6){animation-delay:0.6s;}
+.gallery .item:nth-child(7){animation-delay:0.7s;}
+
+/* image */
+.gallery img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    display:block;
+
+    transition:
+    transform .5s ease,
+    filter .5s ease;
+}
+
+/* landscape*/
+.gallery .landscape{
+    grid-column:span 3;
+}
+
+.gallery .landscape img{
+    height:340px;
+}
+
+/* hover effect */
+.gallery .item:hover img{
+    transform:scale(1.06);
+    filter:brightness(0.9);
+}
+
+/* glow shadow hover */
+.gallery .item:hover{
+    box-shadow:0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* fade animation */
+@keyframes fadeUp{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* tablet */
+@media(max-width:768px){
+
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery .landscape{
+        grid-column:span 2;
+    }
+
+    .gallery .landscape img{
+        height:280px;
+    }
+}
+
+/* mobile */
+@media(max-width:480px){
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery .landscape{
+        grid-column:span 1;
+    }
+
+    .gallery img{
+        height:220px;
+    }
+
+    .gallery .landscape img{
+        height:240px;
+    }
+}
+
+
+
+
+/*CARDS (ABOUT PAGE)*/
+
+.cards {
+    display: grid;
+    grid-template-columns:(3, 320px); 
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* CARD */
+.card {
+    width: 100%;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: 0.4s;
+
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+/* DELAY ANIMATION */
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.8s; }
+
+/* HOVER */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* TITLE DALAM KOTAK */
+.card h2 {
+    text-align: center;
+    color: #0077b6;
+    margin-bottom: 10px;
+}
+
+/* LIST */
+.card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.card ul li {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/*  ANIMATION  */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes zoomFade {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVE  */
+@media (max-width: 768px) {
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.skills-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* BOX */
+.skills-box {
+    background: #ffffff;
+    margin-top: 0;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* TITLE */
+.title {
+    font-size: 28px;
+    color: #0077b6;
+    margin-bottom: 40px;
+}
+
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* SKILL */
+.skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* LABEL  */
+.skill span {
+    height: 40px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    color: #0b1860;
+    margin-bottom: 15px;
+}
+
+/* BAR */
+.bar {
+    width: 80px;
+    height: 200px;
+    background: #ffffff;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* FILL */
+.fill {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    border-radius: 20px;
+    background: linear-gradient(to top, #3371ce, #669fea, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    animation: grow 3s ease forwards;
+}
+
+/* PERCENT */
+.percent {
+    margin-top: 5px;
+    font-size: 11px;
+    color: white;
+    font-weight: bold;
+}
+
+/* ANIMATION */
+@keyframes grow {
+    from { height: 0; }
+}
+
+
+/*Role*/
+.role-header {
+    display: flex;
+    flex-direction: column;  
+    align-items: center;      
+    text-align: center;
+}
+
+.main-title {
+    font-size: 50px;
+    color: #0077b6;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #1566ad;
+    text-align: center; 
+}
+
+.role-container {
+    padding: 40px;
+}
+
+/* ================= MAIN ROLE BOX ================= */
+.role-card {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 40px;
+
+    box-shadow: 0 8px 20px rgba(0, 119, 182, 0.12);
+
+    transition: 0.35s ease;
+}
+
+/* HOVER */
+.role-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 180, 216, 0.2);
+}
+
+/* TEXT DALAM BOX */
+.role-card h2 {
+    color: #0077b6;
+    margin-bottom: 15px;
+}
+
+.role-card p {
+    color: #355070;
+    line-height: 1.7;
+}
+
+/* ================= GRID ================= */
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* ================= SMALL CARD ================= */
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+
+    box-shadow: 0 8px 20px rgba(0, 119, 182, 0.12);
+
+    transition: 0.35s ease;
+}
+
+/* SERAGAM HOVER */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 180, 216, 0.2);
+}
+
+/* TAJUK DALAM CARD */
+.card h3 {
+    color: #0077b6;
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+/* AYAT DALAM CARD */
+.card p {
+    color: #355070;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+/* ================= INTEREST SECTION ================= */
+.interest {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.interest h2 {
+    font-size: 32px;
+    color: #0077b6;
+    margin-bottom: 30px;
+}
+
+/* REMOVE BULLET */
+.interest ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* LIST BOX */
+.interest li {
+    background: rgba(255, 255, 255, 0.92);
+    margin: 15px auto;
+    padding: 18px 20px;
+    border-radius: 18px;
+    width: 55%;
+
+    color: #355070;
+    font-size: 17px;
+    font-weight: 500;
+
+    box-shadow: 0 8px 20px rgba(0, 119, 182, 0.12);
+
+    transition: 0.35s ease;
+}
+
+/* SERAGAM HOVER */
+.interest li:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 180, 216, 0.2);
+}
+
+
+
+
+
+
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #0077b6;
+    color: white;
+}
+
